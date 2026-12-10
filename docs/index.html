@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bev</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Bev, le logiciel de diffusion des radios associatives : Internet, FM, DAB+ et enregistrement depuis un seul ordinateur. Gratuit, pour Windows et Mac.">
-<meta property="og:title" content="Bev · le logiciel de diffusion des radios associatives">
-<meta property="og:description" content="Internet, FM, DAB+, playlist de secours et enregistrement depuis un seul ordinateur. Gratuit, pour Windows et Mac. Né à Radio Bro Gwened.">
+<meta name="description" content="La suite Bev : des logiciels gratuits pour les radios associatives. Bev pour la diffusion (Internet, FM, DAB+, enregistrement), Bev - Meta pour les métadonnées audio. Pour Windows et Mac.">
+<meta property="og:title" content="La suite Bev · logiciels des radios associatives">
+<meta property="og:description" content="Bev pour diffuser, Bev - Meta pour les tags et pochettes. Gratuit, pour Windows et Mac. Né à Radio Bro Gwened.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b1f3a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -268,6 +268,34 @@ footer .bz{font-style:italic}
 }
 @media (max-width:560px){.live .lufs{margin-left:0;text-align:left}}
 
+/* ---------- la suite : une carte par logiciel */
+.suite{position:relative;z-index:2;margin-top:-110px;padding-top:0}
+.apps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.app{padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 30px 70px -24px rgba(0,0,0,.5),0 8px 20px -12px rgba(0,0,0,.3);transition:transform .25s,border-color .25s}
+.app:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.app-head{display:flex;align-items:center;gap:14px}
+.app-head svg{flex:none}
+.app-head h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.app-head h3 span{font-weight:300;color:var(--acct)}
+.app-head small{display:block;font-size:10px;font-weight:600;letter-spacing:.17em;color:var(--mut);margin-top:4px}
+.app-head .etat{margin-left:auto}
+.chip.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.app .sub{color:var(--mut);font-size:14.5px}
+.app .dl{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.app .dl .btn{min-width:0}
+.app .dl .t{min-width:0}
+.app .dl .t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){.app .dl{grid-template-columns:1fr}}
+.app .ver{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:var(--mut)}
+.app .ver a{margin-left:auto;font-weight:600;text-decoration:none}
+.app .ver a:hover{text-decoration:underline}
+.app .bientot{display:flex;align-items:center;gap:10px;margin-top:auto;padding:12px 14px;border-radius:12px;background:var(--field);font-size:13.5px;color:var(--mut)}
+.app.dispo .bientot{display:none}
+#bev .sh{margin-bottom:22px}
+.ecran{margin-top:0}
+@media (max-width:900px){.apps{grid-template-columns:1fr}.suite{margin-top:-90px}.ecran{margin-top:0}}
+
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 </style>
 </head>
@@ -294,6 +322,17 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
       <rect width="560" height="560" rx="125" fill="#0b1f3a"/>
       <use href="#phare"/>
     </symbol>
+    <symbol id="cassette" viewBox="0 0 100 66">
+      <rect x="2" y="2" width="96" height="62" rx="9" fill="#242b3a" stroke="#f5f7fb" stroke-width="4"/>
+      <rect x="10" y="8" width="80" height="26" rx="5" fill="#f5f7fb"/><rect x="10" y="17" width="80" height="6" fill="#ffb03b"/>
+      <rect x="20" y="38" width="60" height="21" rx="10" fill="#0b1f3a"/>
+      <circle cx="36" cy="48.5" r="6.5" fill="#f5f7fb"/><circle cx="64" cy="48.5" r="6.5" fill="#f5f7fb"/>
+      <circle cx="36" cy="48.5" r="2.6" fill="#0b1f3a"/><circle cx="64" cy="48.5" r="2.6" fill="#0b1f3a"/>
+    </symbol>
+    <symbol id="tuile-meta" viewBox="0 0 560 560">
+      <use href="#tuile"/>
+      <use href="#cassette" x="316" y="340" width="220" height="145"/>
+    </symbol>
     <symbol id="i-win" viewBox="0 0 20 20"><path fill="currentColor" d="M1 3.2 8.3 2.2v7H1zM9.2 2.1 19 .8v8.4H9.2zM1 10.1h7.3v7L1 16.2zM9.2 10.1H19v8.4l-9.8-1.3z"/></symbol>
     <symbol id="i-mac" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="16" height="11" rx="2"/><path d="M7 17.5h6M10 14v3.5"/></g></symbol>
     <symbol id="i-dl" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M10 3v10M5.5 8.5 10 13l4.5-4.5M3.5 17h13"/></symbol>
@@ -311,9 +350,9 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
   <div class="wrap">
     <a class="lockup" href="#">
       <svg width="38" height="38" aria-hidden="true"><use href="#tuile"/></svg>
-      <span class="nm"><b>Bev</b><small>BROADCAST TOOL</small></span>
+      <span class="nm"><b>Bev</b><small>LA SUITE</small></span>
     </a>
-    <nav><a href="#fonctions">Fonctions</a><a href="#installer">Installer</a><a href="#nouveautes">Nouveautés</a><a class="gh" href="https://github.com/Bieuzy/Bev">GitHub</a></nav>
+    <nav><a href="#suite">Logiciels</a><a href="#bev">Bev</a><a href="#installer">Installer</a><a href="#nouveautes">Nouveautés</a><a class="gh" href="https://github.com/Bieuzy/Bev">GitHub</a></nav>
   </div>
 </header>
 
@@ -329,23 +368,9 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
       <use href="#phare"/>
     </svg>
     <div>
-      <h1>Bev<span class="sub">BROADCAST TOOL</span></h1>
-      <p class="lede">Le logiciel de diffusion des radios associatives.</p>
-      <div class="outs"><span>Internet</span><span>FM</span><span>DAB+</span><span>Enregistrement</span></div>
-      <div class="dl">
-        <a class="btn primary" id="btn-win" href="https://github.com/Bieuzy/Bev/releases/latest">
-          <svg width="20" height="20" aria-hidden="true"><use href="#i-win"/></svg>
-          <span class="t"><b>Télécharger pour Windows</b><small id="win-info">Installateur .exe</small></span>
-        </a>
-        <a class="btn" id="btn-mac" href="https://github.com/Bieuzy/Bev/releases/latest/download/Bev-macOS.dmg">
-          <svg width="20" height="20" aria-hidden="true"><use href="#i-mac"/></svg>
-          <span class="t"><b>Télécharger pour Mac</b><small id="mac-info">Image disque .dmg · puce Apple</small></span>
-        </a>
-      </div>
-      <div class="meta">
-        <span class="chip" id="ver">Version 1.1.1</span>
-        <span id="ver-date">Gratuit</span>
-      </div>
+      <h1>Bev<span class="sub">LA SUITE RADIO</span></h1>
+      <p class="lede">Des logiciels gratuits pour les radios associatives, pour Windows et Mac.</p>
+      <div class="outs"><span>Diffusion</span><span>Métadonnées audio</span><span>Gratuit</span></div>
     </div>
   </div>
   <div class="houle" aria-hidden="true">
@@ -354,8 +379,55 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
   </div>
 </div>
 
-<section class="ecran" aria-label="Aperçu de Bev à l'antenne">
+<section class="suite" id="suite" aria-label="Les logiciels de la suite Bev">
   <div class="wrap">
+    <div class="apps">
+      <article class="card app dispo" id="app-bev" data-repo="Bieuzy/Bev" data-win="^Bev-Setup.*\.exe$" data-mac="^Bev-macOS\.dmg$">
+        <div class="app-head">
+          <svg width="56" height="56" aria-hidden="true"><use href="#tuile"/></svg>
+          <div><h3>Bev</h3><small>BROADCAST TOOL</small></div>
+          <span class="chip ok etat">Disponible</span>
+        </div>
+        <p class="sub">Le logiciel de diffusion : Internet, FM et DAB+ en même temps, playlist de secours, cartoucheur, traitement du son et pige ARCOM.</p>
+        <div class="dl">
+          <a class="btn primary b-win" id="btn-win" href="https://github.com/Bieuzy/Bev/releases/latest">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-win"/></svg>
+            <span class="t"><b>Windows</b><small id="win-info">Installateur .exe</small></span>
+          </a>
+          <a class="btn b-mac" id="btn-mac" href="https://github.com/Bieuzy/Bev/releases/latest/download/Bev-macOS.dmg">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-mac"/></svg>
+            <span class="t"><b>Mac</b><small id="mac-info">Image disque .dmg · puce Apple</small></span>
+          </a>
+        </div>
+        <div class="ver"><span class="chip v" id="ver">Dernière version</span><span class="d" id="ver-date">Gratuit</span><a href="#bev">Découvrir Bev</a></div>
+      </article>
+      <article class="card app" id="app-meta" data-repo="Bieuzy/Bev-Meta" data-win="^Bev-Meta-Setup.*\.exe$" data-mac="^Bev-Meta-macOS\.dmg$">
+        <div class="app-head">
+          <svg width="56" height="56" aria-hidden="true"><use href="#tuile-meta"/></svg>
+          <div><h3>Bev <span>– Meta</span></h3><small>MÉTADONNÉES AUDIO</small></div>
+          <span class="chip etat">Bientôt</span>
+        </div>
+        <p class="sub">Titres, artistes, albums, numéros de piste et pochettes : vos fichiers MP3, M4A, FLAC, OGG et Opus bien rangés avant de passer à l'antenne.</p>
+        <div class="bientot"><svg width="22" height="22" aria-hidden="true"><use href="#tuile-meta"/></svg>Première version en préparation.</div>
+        <div class="dl" hidden>
+          <a class="btn primary b-win" href="https://github.com/Bieuzy/Bev-Meta/releases/latest">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-win"/></svg>
+            <span class="t"><b>Windows</b><small class="i-win">Installateur .exe</small></span>
+          </a>
+          <a class="btn b-mac" href="https://github.com/Bieuzy/Bev-Meta/releases/latest/download/Bev-Meta-macOS.dmg">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-mac"/></svg>
+            <span class="t"><b>Mac</b><small class="i-mac">Image disque .dmg · puce Apple</small></span>
+          </a>
+        </div>
+        <div class="ver" hidden><span class="chip v">Dernière version</span><span class="d"></span><a href="https://github.com/Bieuzy/Bev-Meta/releases">Versions</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ecran" id="bev" aria-label="Bev à l'antenne">
+  <div class="wrap">
+    <div class="sh reveal"><h2>Bev · Broadcast Tool</h2><p>Le logiciel de diffusion de la suite. Né à Radio Bro Gwened.</p></div>
     <div class="win reveal" aria-hidden="true">
       <div class="win-top"><i></i><i></i><i></i>&nbsp;Bev<span id="win-clock">21:00:00</span></div>
       <div class="win-body">
@@ -475,7 +547,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 
 <section id="nouveautes">
   <div class="wrap">
-    <div class="sh"><h2>Nouveautés</h2><a href="https://github.com/Bieuzy/Bev/releases">Toutes les versions</a></div>
+    <div class="sh"><h2>Nouveautés de Bev</h2><a href="https://github.com/Bieuzy/Bev/releases">Toutes les versions</a></div>
     <div class="rel" id="releases">
       <div class="card"><div class="skel" style="width:30%;margin-top:0"></div><div class="skel"></div><div class="skel" style="width:80%"></div></div>
     </div>
@@ -495,10 +567,10 @@ var REPO = "Bieuzy/Bev";
 // Le bouton du système du visiteur passe en premier
 (function(){
   var ua = navigator.userAgent || "", mac = /Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua);
-  var w = document.getElementById("btn-win"), m = document.getElementById("btn-mac");
-  if (mac) {
+  if (mac) document.querySelectorAll(".app").forEach(function(c){
+    var w = c.querySelector(".b-win"), m = c.querySelector(".b-mac");
     w.classList.remove("primary"); m.classList.add("primary"); m.parentNode.insertBefore(m, w);
-  }
+  });
   var me = document.getElementById(mac ? "os-mac" : "os-win");
   me.classList.add("me"); me.querySelector(".btn").classList.add("primary");
   if (mac) me.parentNode.insertBefore(me, me.parentNode.firstChild);
@@ -576,14 +648,9 @@ function render(list){
   list = list.filter(function(r){ return !r.draft; });
   if (!list.length) { fail(); return; }
   var latest = list.filter(function(r){ return !r.prerelease; })[0] || list[0];
-  var ver = (latest.tag_name || "").replace(/^v/i, "");
-  document.getElementById("ver").textContent = "Version " + ver;
-  document.getElementById("ver-date").textContent = "Publiée le " + frDate(latest.published_at) + " · gratuite";
   var w = findAsset(latest, WIN), m = findAsset(latest, MAC);
-  if (w) { document.getElementById("btn-win").href = w.browser_download_url; document.getElementById("win-info").textContent = w.name + " · " + mo(w.size); }
   if (w) document.querySelector('[data-dl="win"]').href = w.browser_download_url;
   if (m) document.querySelector('[data-dl="mac"]').href = m.browser_download_url;
-  if (m) { document.getElementById("btn-mac").href = m.browser_download_url; document.getElementById("mac-info").textContent = m.name + " · " + mo(m.size); }
 
   box.innerHTML = "";
   list.slice(0, 1).forEach(function(r, i){
@@ -626,12 +693,35 @@ function fail(){
     '<div class="card empty"><svg width="36" height="36" aria-hidden="true"><use href="#tuile"/></svg><div><h3>Les nouveautés n\'ont pas pu être chargées</h3>' +
     '<p class="sub">GitHub ne répond pas pour le moment. Les boutons de téléchargement mènent quand même à la dernière version, et toutes les notes sont <a href="https://github.com/' + REPO + '/releases">sur GitHub</a>.</p></div></div>';
 }
+// Carte d'un logiciel : dernière version publiée (hors préversion) avec son installateur Windows ou son .dmg.
+// Sans version publiée, la carte reste sur « Bientôt ».
+function fillApp(c, list){
+  var rel = list.filter(function(r){ return !r.draft && !r.prerelease; })[0];
+  if (!rel) return;
+  var w = findAsset(rel, new RegExp(c.dataset.win, "i")), m = findAsset(rel, new RegExp(c.dataset.mac, "i"));
+  if (!w && !m) return;
+  var bw = c.querySelector(".b-win"), bm = c.querySelector(".b-mac");
+  if (w) { bw.href = w.browser_download_url; bw.querySelector("small").textContent = "Installateur .exe · " + mo(w.size); } else bw.hidden = true;
+  if (m) { bm.href = m.browser_download_url; bm.querySelector("small").textContent = ".dmg · puce Apple · " + mo(m.size); } else bm.hidden = true;
+  c.querySelector(".v").textContent = "Version " + (rel.tag_name || "").replace(/^v/i, "");
+  c.querySelector(".d").textContent = "Publiée le " + frDate(rel.published_at) + " · gratuite";
+  var et = c.querySelector(".etat"); et.textContent = "Disponible"; et.classList.add("ok");
+  c.classList.add("dispo");
+  c.querySelectorAll("[hidden]").forEach(function(e){ if (e !== bw && e !== bm) e.hidden = false; });
+}
+function releasesOf(repo){
+  return fetch("https://api.github.com/repos/" + repo + "/releases?per_page=30", {headers:{Accept:"application/vnd.github+json"}})
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); });
+}
+document.querySelectorAll(".app").forEach(function(c){
+  if (c.dataset.repo === REPO) return;                  // Bev : chargé une seule fois, plus bas
+  try { releasesOf(c.dataset.repo).then(function(j){ fillApp(c, j); }).catch(function(){}); } catch(e) {}
+});
 (function(){
   var done = false, t = setTimeout(function(){ if (!done) { done = true; fail(); } }, 8000);
   try {
-    fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=30", {headers:{Accept:"application/vnd.github+json"}})
-      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(j){ if (done) return; done = true; clearTimeout(t); render(j); })
+    releasesOf(REPO)
+      .then(function(j){ if (done) return; done = true; clearTimeout(t); fillApp(document.getElementById("app-bev"), j); render(j); })
       .catch(function(){ if (!done) { done = true; clearTimeout(t); fail(); } });
   } catch(e) { done = true; clearTimeout(t); fail(); }
 })();
